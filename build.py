@@ -916,7 +916,7 @@ class DependencyManager(object):
         for key in ("CPATH", "C_INCLUDE_PATH", "CPLUS_INCLUDE_PATH",
                     "OBJC_INCLUDE_PATH", "LIBRARY_PATH", "LD_LIBRARY_PATH",
                     "DYLD_LIBRARY_PATH", "PKG_CONFIG_PATH", "CONDA_PREFIX",
-                    "MAKEFLAGS", "MFLAGS"):
+                    "MAKEFLAGS", "MFLAGS", "CPPFLAGS"):
             env.pop(key, None)
         env["CC"] = self.cc
         env["CXX"] = self.cxx
@@ -1067,7 +1067,7 @@ class StaticRuntimeManager(object):
         env = os.environ.copy()
         for key in ("CPATH", "C_INCLUDE_PATH", "CPLUS_INCLUDE_PATH",
                     "LIBRARY_PATH", "LD_LIBRARY_PATH", "PKG_CONFIG_PATH",
-                    "CONDA_PREFIX", "MAKEFLAGS", "MFLAGS"):
+                    "CONDA_PREFIX", "MAKEFLAGS", "MFLAGS", "CPPFLAGS"):
             env.pop(key, None)
         env["CC"] = self.cc
         env["CXX"] = self.cxx
